@@ -1,4 +1,4 @@
-import { pages, Photo, type Page } from './shared'
+import { pages, Photo, sitePath, type Page } from './shared'
 type Concept = {kind:string; heading:string; brand:string; title:string; action:string; shop:Page; image:string; alt:string}
 const concepts:Concept[]=[
  {kind:'food',heading:'飲食店・カフェ',brand:'TABLE & TASTE',title:'今日を、食卓から。',action:'メニューを見る',shop:'italian',image:'pasta',alt:'ラグーパスタ'},
@@ -28,7 +28,7 @@ export default function Creative(){return <article className="creative">
  <a href="https://cream-puff-website.vercel.app/"><span>店舗サイト</span><b>シュークリーム専門店 Chou Fleur</b><span>サイトを見る</span></a>
  <a href="https://jobquest-iota.vercel.app/"><span>Webアプリ</span><b>RPG風性格診断 ジョブクエスト</b><span>サイトを見る</span></a>
  <div><span>アプリ</span><b>習慣化・キャラクター育成アプリ「レベリング」</b><span>公開URL未掲載</span></div><div><span>イベント</span><b>学内イベント向けWebサイト</b><span>公開URL未掲載</span></div>
- </div><div className="restaurant-works"><h3>飲食店向けデザインサンプル</h3>{pages.slice(0,5).map(item=><a key={item.id} href={item.path}>{item.name}<span>見る</span></a>)}</div></section>
+ </div><div className="restaurant-works"><h3>飲食店向けデザインサンプル</h3>{pages.slice(0,5).map(item=><a key={item.id} href={sitePath(item.path)}>{item.name}<span>見る</span></a>)}</div></section>
  <section className="studio-method" data-reveal><div className="inset studio-section"><div><h2>AIで制作を進め、<br/>人の目で仕上げる。</h2><Photo shop="creative" name="studio" alt="スケッチとノートパソコンが並ぶ制作机"/></div><div><h3>AIによる制作補助</h3><p>デザインアイデア、構成案、画像素材や文章のたたき台を作り、コーディングの効率を高めます。</p><h3>人の手による仕上げ</h3><p>ご要望を確認し、ブランドに合わせてフォント、配色、余白、写真や文章の配置を調整します。スマートフォンでも操作し、修正と最終確認を行います。</p></div></div></section>
  <section className="inset studio-section" id="services" data-reveal><h2>制作サービス</h2><ul className="service-list">{services.map(item=><li key={item}>{item}</li>)}</ul></section>
  <section className="inset studio-section studio-tools" data-reveal><h2>使用ツール</h2>{tools.map(([phase,names,description])=><article key={phase}><h3>{phase}</h3><p><strong>{names}</strong><br/>{description}</p></article>)}</section>
